@@ -5,6 +5,7 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import { AiOutlineClose } from "react-icons/ai";
 import { FaShoppingCart } from "react-icons/fa";
 import { CartContext } from "../ShopContext/ShopContext";
+import NavSupport, { NavSupportMenu } from "../Support/NavSupport";
 
 const Navbar = () => {
   const { totalCartItems } = useContext(CartContext);
@@ -81,6 +82,10 @@ const Navbar = () => {
                 <FaShoppingCart className="navbar__basket" />
               </div>
             </NavLink>
+          </li>
+          <li className="navbar__support">
+            <NavSupport />
+            <NavSupportMenu />
           </li>
         </ul>
         <div className="navbar__hamburger" onClick={handleClick}>

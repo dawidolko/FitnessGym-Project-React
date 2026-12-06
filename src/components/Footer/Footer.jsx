@@ -1,4 +1,5 @@
 import "./Footer.scss";
+import SupportLinks from "../Support/SupportLinks";
 import { Link } from "react-router-dom";
 import { AiFillPhone, AiFillMail } from "react-icons/ai";
 import {
@@ -80,6 +81,9 @@ const Footer = () => {
               </a>
             </div>
           </div>
+        </div>
+        <div className="footer__support">
+          <SupportLinks />
         </div>
         <hr className="footer__line" />
         <div className="footer__date">
