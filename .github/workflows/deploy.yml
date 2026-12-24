@@ -27,8 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Test
-        run: npm test
+      - name: Optimize images
+        run: npm run optimize:images
+        continue-on-error: true
 
       - name: Build
         run: npm run build

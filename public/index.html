@@ -4,45 +4,38 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f7b5a" />
+    <meta name="theme-color" content="#369669" />
     <meta name="author" content="Dawid Olko" />
-    <title>Workout Planner, Timer and Gym Classes | FitnessGym</title>
+    <title>FitnessGym | Gym Classes, Trainers and Memberships</title>
     <meta
       name="description"
-      content="Build a gym workout from moving exercises, train with a set and rest timer, estimate your one-rep max and find a class. A demonstration gym website." />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/icon-192.png" type="image/png" />
+      content="FitnessGym is a demo gym website with training classes, expert trainers, membership plans, a supplement shop and a fitness blog, built with React." />
+    <link rel="icon" href="/logo.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
-        font-family: "Archivo";
-        src: url("/fonts/archivo.woff2") format("woff2");
-        font-weight: 100 900;
-        font-stretch: 62% 125%;
+        font-family: 'Montserrat';
+        font-style: normal;
+        font-weight: 400;
         font-display: swap;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        src: url(/fonts/montserrat-400-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
-        font-family: "Archivo";
-        src: url("/fonts/archivo-ext.woff2") format("woff2");
-        font-weight: 100 900;
-        font-stretch: 62% 125%;
+        font-family: 'Montserrat';
+        font-style: normal;
+        font-weight: 700;
         font-display: swap;
-        unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0;
-      }
-      @font-face {
-        font-family: "Archivo Fallback";
-        src: local("Arial");
-        size-adjust: 103%;
+        src: url(/fonts/montserrat-400-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
     </style>
-    <script src="/theme.js"></script>
-    <script src="/a11y/a11y-panel.js" data-accent="#0a6147" defer></script>
+    <script src="/a11y/a11y-panel.js" data-accent="#1d4ed8" defer></script>
     <script src="/pwa.js" defer></script>
     <script src="/support/support-button.js" defer></script>
   </head>

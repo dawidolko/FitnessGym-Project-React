@@ -1,26 +1,16 @@
 # FitnessGym
 
-> FitnessGym is a demonstration gym website by Dawid Olko. Its training tools are real and run in the browser: a workout builder with an animated figure and a timer, a one-rep max calculator, a calorie calculator and a class timetable. The hall, trainers, prices and shop are examples; nothing can be bought or booked.
+> FitnessGym is a demonstration gym website built with React by Dawid Olko. It presents training classes, trainers, membership plans, a supplement shop with a cart, a blog and a contact page.
 
-## Tools
+## Pages
 
-- [Workout builder](https://fitnessgym.dawidolko.pl/workouts/): ten exercises, sets, reps, weights and rests, full-screen timer, print and link; plans stay on the device
-- [One-rep max calculator](https://fitnessgym.dawidolko.pl/one-rep-max/): Epley, Brzycki and Lombardi, training weights and plates in kg or lb
-- [Calorie calculator](https://fitnessgym.dawidolko.pl/calories/): Mifflin-St Jeor equation with every step shown and a split into protein, fat and carbohydrate
-- [Timetable](https://fitnessgym.dawidolko.pl/timetable/): 22 example classes with filters and a personal week
+- [Home](https://fitnessgym.dawidolko.pl/): overview of the gym, classes, plans and trainers
+- [About](https://fitnessgym.dawidolko.pl/about/): the story of the gym and the people who run it
+- [Shop](https://fitnessgym.dawidolko.pl/shop/): protein, creatine, pre-workout and other products
+- [FAQ](https://fitnessgym.dawidolko.pl/faq/): answers about memberships, classes and payments
+- [Blog](https://fitnessgym.dawidolko.pl/blog/): articles on training, nutrition and motivation
+- [Contact](https://fitnessgym.dawidolko.pl/contact/): location, phone, email and contact form
 
-## Reading
+## Author
 
-- [Session length](https://fitnessgym.dawidolko.pl/blog/1/)
-- [Sets, reps and rest](https://fitnessgym.dawidolko.pl/blog/2/)
-- [Exercise and the mind](https://fitnessgym.dawidolko.pl/blog/3/)
-- [First four weeks](https://fitnessgym.dawidolko.pl/blog/4/)
-- [First personal training session](https://fitnessgym.dawidolko.pl/blog/5/)
-- [Progressive overload](https://fitnessgym.dawidolko.pl/blog/6/)
-
-## About
-
-- [Hall and trainers](https://fitnessgym.dawidolko.pl/about/): the example gym and what is real on the site
-- [Questions](https://fitnessgym.dawidolko.pl/faq/)
-- [Contact](https://fitnessgym.dawidolko.pl/contact/)
-- [Author](https://dawidolko.pl): Dawid Olko, Fullstack / AI Developer
+- [Dawid Olko](https://dawidolko.pl): Fullstack / AI Developer, author of this project

@@ -1,8 +1,0 @@
-[
-  { "id": 1, "title": "How long should a gym session be?", "lead": "Forty-five to seventy minutes covers a warm-up, three main lifts and honest rest. Here is where the time goes.", "minutes": 3, "topic": "Planning", "published": "2025-01-05", "updated": "2026-12-24" },
-  { "id": 2, "title": "Sets, reps and rest for every goal", "lead": "One table for strength, muscle and endurance, and what each number changes in the training.", "minutes": 3, "topic": "Planning", "published": "2025-01-05", "updated": "2026-12-24" },
-  { "id": 3, "title": "What exercise does for your mind", "lead": "Mood, sleep and attention after training: what is well supported, and what is only a nice story.", "minutes": 3, "topic": "Health", "published": "2025-01-05", "updated": "2026-12-24" },
-  { "id": 4, "title": "Your first four weeks in the gym", "lead": "Two trainings a week, four movements and a plan for the days when you do not feel like it.", "minutes": 4, "topic": "Beginners", "published": "2025-01-05", "updated": "2026-12-24" },
-  { "id": 5, "title": "Your first personal training session", "lead": "What a trainer will ask, what you should ask back, and how to tell that the hour was good.", "minutes": 3, "topic": "Beginners", "published": "2025-01-05", "updated": "2026-12-24" },
-  { "id": 6, "title": "Progressive overload without guessing", "lead": "How to add weight for months: double progression, small plates and the week in which you do less.", "minutes": 3, "topic": "Strength", "published": "2025-01-05", "updated": "2026-12-24" }
-]
