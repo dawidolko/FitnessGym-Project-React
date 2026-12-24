@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fitnessgym.dawidolko.pl/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/workouts/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/one-rep-max/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/calories/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/timetable/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/about/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/1/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/2/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/3/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/4/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/5/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/blog/6/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/shop/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/faq/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://fitnessgym.dawidolko.pl/contact/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/about/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/shop/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/faq/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/contact/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/cart/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/1/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/2/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/3/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/4/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/5/</loc></url>
+  <url><loc>https://fitnessgym.dawidolko.pl/blog/6/</loc></url>
 </urlset>
