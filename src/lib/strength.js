@@ -19,7 +19,7 @@ export const ZONES = [
   { share: 0.75, reps: "8 to 10", aim: "Muscle" },
   { share: 0.7, reps: "10 to 12", aim: "Muscle" },
   { share: 0.6, reps: "15 to 20", aim: "Endurance, technique" },
-  { share: 0.5, reps: "warm-up", aim: "Warm-up" },
+  { share: 0.5, reps: "5 to 8", aim: "Warm-up" },
 ];
 
 export function oneRepMax(weight, reps) {

@@ -434,6 +434,10 @@
     mask-image: linear-gradient(transparent 35%, #000 75%);
   }
 
+  .page-head:not(.page-head--athlete) .court {
+    display: none;
+  }
+
   .page-head__row {
     display: block;
     min-height: 0;

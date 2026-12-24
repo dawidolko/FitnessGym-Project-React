@@ -26,14 +26,13 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ### Fixed
 
 - A trainer was shown under a name that did not fit the photograph.
-- A quantity in the cart could fall below zero, and a broken stored cart stopped the site.
-- The skip link and the page titles work on every address.
+- A damaged stored cart stopped the whole site from loading. It is now checked before use.
 
 ### Removed
 
 - Invented reviews and partner logos.
 - Eighteen packages, among them the animation, form, slider and icon libraries, and images no page used.
 
-## [1.0.0] - 2025-01-05
+## Before 2.0.0
 
-- First public version: home, about, shop, cart, blog, questions and contact.
+- Versions from 2023 to 2026 without numbers: home, about, shop, cart, blog, questions and contact.
