@@ -317,6 +317,25 @@
   background: var(--court);
 }
 
+/* Without room in the bar, saving and printing move under the list. */
+@media (max-width: 1359px) {
+  .totals__buttons {
+    display: none;
+  }
+
+  .plan__actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+
+    .button {
+      padding-inline: 4px;
+      font-size: 15px;
+    }
+  }
+}
+
 /* Leaves room for the two round buttons in the corner. */
 @media (max-width: 1439px) {
   .totals {
@@ -343,22 +362,6 @@
   .plan__add {
     display: flex;
     width: 100%;
-  }
-
-  .totals__buttons {
-    display: none;
-  }
-
-  .plan__actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
-
-    .button {
-      padding-inline: 4px;
-      font-size: 15px;
-    }
   }
 }
 

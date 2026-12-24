@@ -1,32 +1,22 @@
 {
   "id": "/",
-  "name": "FitnessGym",
+  "name": "FitnessGym workout builder",
   "short_name": "FitnessGym",
-  "description": "Demo gym website with training classes, trainers, membership plans, a supplement shop and a fitness blog.",
+  "description": "Workout builder with a timer, one-rep max and calorie calculators and a class timetable. Works offline after the first visit.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#161616",
-  "theme_color": "#369669",
+  "background_color": "#0f7b5a",
+  "theme_color": "#0f7b5a",
+  "categories": ["fitness", "health"],
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Workout builder", "url": "/workouts/" },
+    { "name": "Timetable", "url": "/timetable/" }
   ]
 }

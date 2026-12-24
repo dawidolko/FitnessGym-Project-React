@@ -270,6 +270,20 @@
   }
 }
 
+@media (min-width: 641px) and (max-width: 1339px) {
+  .energy__three {
+    gap: 12px;
+
+    .stepper__box {
+      grid-template-columns: 34px minmax(0, 1fr) auto 34px;
+    }
+
+    .stepper__box input {
+      font-size: 18px;
+    }
+  }
+}
+
 @media (max-width: 640px) {
   .max__formulas li {
     grid-template-columns: 88px minmax(0, 1fr) 64px;
