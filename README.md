@@ -4,7 +4,7 @@
 
 # FitnessGym
 
-> 🏋️ **A gym site with a shop attached** — React, scroll-driven sections and a cart that survives a refresh
+> **A gym site with a shop attached** — React, scroll-driven sections and a cart that survives a refresh
 
 **FitnessGym** is a marketing site for a gym that happens to sell things. Seven pages — home, about, shop, cart, blog, FAQ and contact — with scroll-triggered sections, an animated counter, a testimonial slider and a map. The shop keeps its cart in `localStorage`, so closing the tab does not empty it.
 
@@ -17,40 +17,32 @@ It is a static build published to GitHub Pages: no backend, no accounts, and ima
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deployed-222222?logo=githubpages&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://fitnessgym.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://fitnessgym.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+- **A cart that survives a refresh**: `ShopContext` mirrors the cart into `localStorage` on every change and reads it back on mount, so a closed tab is not a lost basket.
+- **Scroll as a narrative device**: `react-intersection-observer` watches the sections; the counter starts when it enters the viewport rather than on page load.
+- **Page transitions, not page jumps**: Framer Motion animates between routes.
+- **Forms that validate before they submit**: Formik with Yup schemas.
+- **Images converted before the build**: `npm run optimize:images` runs sharp over `src/assets` and writes WebP, so the deployed bundle ships the smaller format.
+- **Seven real pages**: home, about, shop, cart, blog, FAQ and contact, plus a 404, all routed client-side.
+- **Responsive throughout**: a desktop grid collapses to a single column, with the navigation becoming a panel.
 
-- **A cart that survives a refresh** — `ShopContext` mirrors the cart into `localStorage` on every change and reads it back on mount, so a closed tab is not a lost basket.
-- **Scroll as a narrative device** — `react-intersection-observer` watches the sections; the counter starts when it enters the viewport rather than on page load.
-- **Page transitions, not page jumps** — Framer Motion animates between routes.
-- **Forms that validate before they submit** — Formik with Yup schemas.
-- **Images converted before the build** — `npm run optimize:images` runs sharp over `src/assets` and writes WebP, so the deployed bundle ships the smaller format.
-- **Seven real pages** — home, about, shop, cart, blog, FAQ and contact, plus a 404, all routed client-side.
-- **Responsive throughout** — a desktop grid collapses to a single column, with the navigation becoming a panel.
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 <p align="center">
   <img src="docs/readme/desktop.webp" alt="FitnessGym on a desktop screen" width="74%">
   <img src="docs/readme/mobile.webp" alt="FitnessGym on a phone" width="22%">
 </p>
 
----
-
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="FitnessGym: a short scroll through the live site" width="80%">
 </p>
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Technology                    | Version | Role                                                   |
 | ----------------------------- | ------- | ------------------------------------------------------ |
@@ -62,9 +54,7 @@ It is a static build published to GitHub Pages: no backend, no accounts, and ima
 | **react-slick**               | 0.29    | Testimonial and gallery sliders.                       |
 | **sharp** (dev)               | —       | WebP conversion before the build.                      |
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -93,15 +83,11 @@ npm run build          # production build into build/
 npm run deploy         # publish build/ to GitHub Pages
 ```
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 FitnessGym-Project-React/
@@ -122,16 +108,16 @@ FitnessGym-Project-React/
         └── AnimatedPage/      # route transition wrapper
 ```
 
----
+## Support
 
-## 📄 License
+If FitnessGym was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-MIT © [Dawid Olko](https://dawidolko.pl) Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
