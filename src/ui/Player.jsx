@@ -49,6 +49,8 @@ export default function Player({ plan, onClose, onFinish }) {
   useEffect(() => {
     const node = dialog.current;
     if (!node.open) node.showModal();
+    /* The space bar should pause from the first moment, not switch the sound. */
+    node.querySelector(".player__bar .button--main")?.focus({ focusVisible: false });
     document.documentElement.classList.add("is-training");
     let lock;
     const awake = () => document.visibilityState === "visible" && navigator.wakeLock?.request("screen").then((value) => (lock = value)).catch(() => undefined);

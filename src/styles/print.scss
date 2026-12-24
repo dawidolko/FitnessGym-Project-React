@@ -45,7 +45,7 @@
   main > .wrap,
   article > .wrap {
     width: 100%;
-    margin-block: 8mm;
+    margin-block: 4mm;
   }
 
   .page-head {
@@ -72,20 +72,35 @@
     gap: 0 3mm;
   }
 
+  .week__grid,
+  .week__state {
+    margin-top: 2mm;
+  }
+
   .week__cell {
-    padding-top: 8mm;
+    gap: 1mm;
+    padding: 7mm 0 2mm;
+  }
+
+  .week__part {
+    top: 1.5mm;
   }
 
   .slot {
-    padding: 2mm 2mm 2mm 3mm;
+    padding: 1.2mm 2mm 1.2mm 2.5mm;
     border: 1px solid #999;
     font-size: 8pt;
+    line-height: 1.25;
     print-color-adjust: exact;
     break-inside: avoid;
 
     h4,
     .slot__time {
       font-size: 9pt;
+    }
+
+    .slot__time span {
+      font-size: 8pt;
     }
 
     &.is-kept {

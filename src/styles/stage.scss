@@ -1,6 +1,6 @@
 /* The running set on the home page: floor, athlete, bar and the board below. */
 .stage {
-  --height: clamp(440px, min(100vh - 200px, 48vw), 660px);
+  --height: clamp(380px, min(100vh - 200px, 48vw), 660px);
 
   position: relative;
   overflow: hidden;
@@ -58,7 +58,7 @@
   top: 50%;
   left: 50%;
   color: var(--yellow);
-  font-size: clamp(480px, 55vw, 800px);
+  font-size: clamp(400px, 55vw, 800px);
   font-weight: 900;
   font-stretch: 125%;
   font-variant-numeric: tabular-nums;

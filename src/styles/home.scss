@@ -96,8 +96,10 @@
 
   .classes__tags {
     grid-column: 2;
-    flex-direction: row;
-    gap: 12px;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    gap: 0 12px;
+    white-space: nowrap;
   }
 }
 

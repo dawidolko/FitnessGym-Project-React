@@ -27,6 +27,10 @@
     background: #0a2a21;
   }
 
+  &.is-done > .court {
+    display: none;
+  }
+
   > * {
     position: relative;
   }

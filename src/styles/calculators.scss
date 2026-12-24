@@ -270,7 +270,13 @@
   }
 }
 
-@media (min-width: 641px) and (max-width: 1339px) {
+@media (min-width: 900px) and (max-width: 1199px) {
+  .energy__three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1339px) {
   .energy__three {
     gap: 12px;
 
