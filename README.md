@@ -24,9 +24,9 @@ It is a static build published to GitHub Pages: no backend, no accounts, and ima
 ## 🎯 Key Features
 
 - **A cart that survives a refresh** — `ShopContext` mirrors the cart into `localStorage` on every change and reads it back on mount, so a closed tab is not a lost basket.
-- **Scroll as a narrative device** — `react-scrollama` and `react-intersection-observer` drive the sections; the counter starts when it enters the viewport rather than on page load.
-- **Page transitions, not page jumps** — Framer Motion animates between routes, and scroll position is restored per route.
-- **Forms that validate before they submit** — Formik with Yup schemas, with input masks on the fields that need them.
+- **Scroll as a narrative device** — `react-intersection-observer` watches the sections; the counter starts when it enters the viewport rather than on page load.
+- **Page transitions, not page jumps** — Framer Motion animates between routes.
+- **Forms that validate before they submit** — Formik with Yup schemas.
 - **Images converted before the build** — `npm run optimize:images` runs sharp over `src/assets` and writes WebP, so the deployed bundle ships the smaller format.
 - **Seven real pages** — home, about, shop, cart, blog, FAQ and contact, plus a 404, all routed client-side.
 - **Responsive throughout** — a desktop grid collapses to a single column, with the navigation becoming a panel.
@@ -55,10 +55,9 @@ It is a static build published to GitHub Pages: no backend, no accounts, and ima
 | Technology                    | Version | Role                                                   |
 | ----------------------------- | ------- | ------------------------------------------------------ |
 | **React**                     | 18      | Component model; context for the cart.                 |
-| **React Router**              | 6       | Routing and scroll restoration.                        |
+| **React Router**              | 6       | Routing.                                               |
 | **Sass**                      | 1.69    | Styles, one partial per section.                       |
 | **Framer Motion**             | 10      | Page transitions and reveal animations.                |
-| **react-scrollama**           | 2.3     | Scroll-driven storytelling sections.                   |
 | **Formik + Yup**              | 2 / 1   | Forms and validation.                                  |
 | **react-slick**               | 0.29    | Testimonial and gallery sliders.                       |
 | **sharp** (dev)               | —       | WebP conversion before the build.                      |
