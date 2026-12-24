@@ -56,35 +56,49 @@
   }
 }
 
-/* The first text of the blog takes the whole row. */
-.posts > .posts__list > li:first-child:not(:last-child) {
-  @media (min-width: 900px) {
-    grid-column: 1 / -1;
+/* All six texts: one across the row, then two, then three. */
+@media (min-width: 900px) {
+  .posts__list.is-all {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 
-    a {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: center;
-      gap: 48px;
-    }
+    li {
+      grid-column: span 2;
 
-    img {
-      aspect-ratio: 16 / 9;
-    }
+      &:nth-child(2),
+      &:nth-child(3) {
+        grid-column: span 3;
+      }
 
-    h2 {
-      margin-top: 0;
-      font-size: 42px;
-    }
+      &:first-child {
+        grid-column: 1 / -1;
 
-    p {
-      font-size: 19px;
+        a {
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: center;
+          gap: 48px;
+        }
+
+        img {
+          aspect-ratio: 16 / 9;
+        }
+
+        h2 {
+          margin-top: 0;
+          font-size: 42px;
+        }
+
+        p {
+          font-size: 19px;
+        }
+      }
     }
   }
 }
 
 .article {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px 64px;
 
   article > & {

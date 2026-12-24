@@ -181,6 +181,22 @@ export default function Workouts() {
       window.prompt("Copy the link to this plan", link);
     }
   };
+  const actions = (className) => (
+    <div className={className}>
+      <button type="button" className="button button--line" disabled={!plan.items.length} onClick={save}>
+        <Icon name="check" />
+        Save
+      </button>
+      <button type="button" className="button button--line" disabled={!plan.items.length} onClick={() => window.print()}>
+        <Icon name="print" />
+        Print
+      </button>
+      <button type="button" className="button button--line" disabled={!plan.items.length} onClick={copy}>
+        <Icon name="link" />
+        Copy link
+      </button>
+    </div>
+  );
   const finish = useCallback((entry) => entry.sets > 0 && setLog((old) => [entry, ...old].slice(0, 20)), [setLog]);
 
   return (
@@ -210,6 +226,7 @@ export default function Workouts() {
               <Icon name="plus" />
               Add an exercise
             </a>
+            {actions("plan__actions")}
             {full && <p className="note">Twelve exercises are the most a plan can hold. That is already a long day.</p>}
           </section>
           <section className="totals" aria-labelledby="totals-title">
@@ -238,20 +255,7 @@ export default function Workouts() {
               <Icon name="play" />
               Start training
             </button>
-            <div className="totals__buttons">
-              <button type="button" className="button button--line" disabled={!plan.items.length} onClick={save}>
-                <Icon name="check" />
-                Save
-              </button>
-              <button type="button" className="button button--line" disabled={!plan.items.length} onClick={() => window.print()}>
-                <Icon name="print" />
-                Print
-              </button>
-              <button type="button" className="button button--line" disabled={!plan.items.length} onClick={copy}>
-                <Icon name="link" />
-                Copy link
-              </button>
-            </div>
+            {actions("totals__buttons")}
             <p className="totals__note" role="status">
               {note}
             </p>

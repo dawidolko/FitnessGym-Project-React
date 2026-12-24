@@ -55,7 +55,7 @@ export default function SetStage({ children }) {
             {now.resting ? now.left : now.rep}
           </p>
           <div className="stage__lift" ref={lift}>
-            <svg className="stage__bar" viewBox="-720 -170 1440 340" aria-hidden="true" focusable="false">
+            <svg className="stage__bar" viewBox="-620 -170 1240 340" aria-hidden="true" focusable="false">
               <BarbellShape weight={weight} animate />
             </svg>
             <img src={squat} width="560" height="1040" alt="Woman squatting with a barbell on the shoulders" fetchpriority="high" />

@@ -81,7 +81,7 @@
   padding-block: 40px 16px;
   border-bottom: 1px solid var(--line);
 
-  &::after {
+  &:not([style*="grid-column: 6"])::after {
     position: absolute;
     right: -12px;
     bottom: -1px;
@@ -102,8 +102,6 @@
 }
 
 .slot {
-  --tone: var(--strength);
-
   position: relative;
   padding: 12px 40px 12px 14px;
   border-left: 6px solid var(--tone);

@@ -116,6 +116,10 @@
   }
 }
 
+.try > .court {
+  mask-image: linear-gradient(90deg, transparent 30%, #000 44% 60%, transparent 70%);
+}
+
 .try__row {
   position: relative;
   display: grid;
@@ -236,6 +240,10 @@
 }
 
 @media (max-width: 720px) {
+  .try > .court {
+    mask-image: linear-gradient(transparent 20%, #000 30% 45%, transparent 55%);
+  }
+
   .try__row {
     display: block;
   }

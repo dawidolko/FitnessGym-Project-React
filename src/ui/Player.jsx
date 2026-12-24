@@ -186,7 +186,7 @@ export default function Player({ plan, onClose, onFinish }) {
           <div className="player__info">
             <p className="player__state">{step.kind === "work" ? `Set ${step.set} of ${step.item.sets}` : step.kind === "rest" ? "Rest" : "Get ready"}</p>
             <p className="player__number">{step.kind === "work" && step.item.reps ? count.rep : clock(left)}</p>
-            <p className="player__phase">{step.kind === "work" ? (step.item.reps ? `of ${step.item.reps}: ${count.phase}` : "Hold") : `Next: ${exercise.name}, set ${shown.set} of ${shown.item.sets}`}</p>
+            <p className="player__phase">{step.kind === "work" ? (step.item.reps ? `of ${step.item.reps}: ${count.phase}` : "Hold") : `Next: set ${shown.set} of ${shown.item.sets}`}</p>
             <h2>{exercise.name}</h2>
             <p className="player__cue">
               {amount(shown.item)}. {exercise.cue}

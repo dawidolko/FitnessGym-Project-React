@@ -1,9 +1,19 @@
 /* The running set on the home page: floor, athlete, bar and the board below. */
 .stage {
+  --height: clamp(440px, min(100vh - 200px, 48vw), 660px);
+
   position: relative;
   overflow: hidden;
   background: var(--court);
   color: #fff;
+
+  h1 {
+    font-size: clamp(38px, 4.5vw, 66px);
+  }
+
+  .button--line {
+    color: #fff;
+  }
 
   :focus-visible {
     outline-color: var(--yellow);
@@ -13,8 +23,8 @@
 .stage__row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  height: clamp(500px, 100vh - 200px, 660px);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  height: var(--height);
 }
 
 .stage__text {
@@ -48,7 +58,7 @@
   top: 50%;
   left: 50%;
   color: var(--yellow);
-  font-size: clamp(480px, 62vw, 860px);
+  font-size: clamp(480px, 55vw, 800px);
   font-weight: 900;
   font-stretch: 125%;
   font-variant-numeric: tabular-nums;
@@ -73,9 +83,9 @@
   position: absolute;
   top: 40px;
   left: 50%;
-  height: 128%;
+  height: 120%;
   aspect-ratio: 560 / 1040;
-  margin-left: calc(clamp(500px, 100vh - 200px, 660px) * -0.345);
+  margin-left: calc(var(--height) * -0.31);
   will-change: transform;
 
   img {
@@ -90,7 +100,7 @@
   position: absolute;
   top: 23.94%;
   left: 50.9%;
-  width: 257.14%;
+  width: 221.43%;
   max-width: none;
   transform: translate(-50%, -50%);
 }
@@ -185,6 +195,13 @@
   min-width: 116px;
 }
 
+/* Leaves room for the two round buttons in the corner. */
+@media (min-width: 761px) and (max-width: 1500px) {
+  .board__row {
+    padding-left: 48px;
+  }
+}
+
 @media (max-width: 1240px) {
   .board__row {
     flex-wrap: wrap;
@@ -239,13 +256,14 @@
   }
 
   .stage__bar {
-    width: 220%;
+    width: 221.43%;
   }
 
   .board__cells {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px 16px;
+    gap: 12px 8px;
+    padding-left: 60px;
 
     dd {
       font-size: 30px;

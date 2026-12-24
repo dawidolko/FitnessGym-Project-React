@@ -24,13 +24,13 @@ export function BarbellShape({ weight, unit = "kg", animate = false }) {
   });
   return (
     <g className="barbell">
-      <rect className="barbell__bar" x="-478" y="-8" width="956" height="16" />
+      <rect className="barbell__bar" x="-378" y="-8" width="756" height="16" />
       {[-1, 1].map((side) => (
         <g key={side} transform={`scale(${side} 1)`}>
-          <rect className="barbell__sleeve" x="462" y="-14" width="232" height="28" rx="4" />
-          <rect className="barbell__collar" x="452" y="-26" width="16" height="52" rx="4" />
+          <rect className="barbell__sleeve" x="362" y="-14" width="176" height="28" rx="4" />
+          <rect className="barbell__collar" x="352" y="-26" width="16" height="52" rx="4" />
           {stack.map((item) => (
-            <g key={item.key} transform={`translate(${470 + item.x} 0)`}>
+            <g key={item.key} transform={`translate(${370 + item.x} 0)`}>
               <g className={animate ? "barbell__plate is-new" : "barbell__plate"}>
                 <rect className={`tone-${plateTone(item.plate, unit)}`} y={-item.height / 2} width={item.width} height={item.height} rx="8" />
                 <rect className="barbell__shade" x={item.width * 0.62} y={-item.height / 2} width={item.width * 0.38} height={item.height} rx="7" />
@@ -48,7 +48,7 @@ export default function Barbell({ weight, unit = "kg" }) {
   const text = plates.length ? `${plates.map(show).join(" + ")} ${unit} on each side` : "empty bar";
   return (
     <figure className="load">
-      <svg viewBox="-710 -175 1420 350" role="img" aria-label={`Barbell with ${text}`}>
+      <svg viewBox="-560 -175 1120 350" role="img" aria-label={`Barbell with ${text}`}>
         <BarbellShape weight={weight} unit={unit} animate />
       </svg>
       <figcaption>

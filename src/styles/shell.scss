@@ -331,6 +331,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 38%, #000 66%);
 
   &__white {
     stroke: rgb(255 255 255 / 34%);
@@ -351,7 +352,7 @@
   background: var(--court);
   color: #fff;
 
-  a {
+  a:not(.button) {
     color: inherit;
   }
 
@@ -429,6 +430,10 @@
 }
 
 @media (max-width: 760px) {
+  .court {
+    mask-image: linear-gradient(transparent 35%, #000 75%);
+  }
+
   .page-head__row {
     display: block;
     min-height: 0;
@@ -465,7 +470,7 @@
   color: #fff;
 
   .court {
-    opacity: 0.35;
+    opacity: 0.22;
   }
 
   a {

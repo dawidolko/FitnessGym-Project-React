@@ -78,6 +78,10 @@
   margin-top: 20px;
 }
 
+.plan__actions {
+  display: none;
+}
+
 .totals {
   position: sticky;
   z-index: 5;
@@ -313,6 +317,13 @@
   background: var(--court);
 }
 
+/* Leaves room for the two round buttons in the corner. */
+@media (max-width: 1439px) {
+  .totals {
+    padding-left: 64px;
+  }
+}
+
 @media (max-width: 1160px) {
   .builder {
     grid-template-columns: minmax(0, 1fr);
@@ -330,7 +341,24 @@
   }
 
   .plan__add {
-    display: inline-flex;
+    display: flex;
+    width: 100%;
+  }
+
+  .totals__buttons {
+    display: none;
+  }
+
+  .plan__actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+
+    .button {
+      padding-inline: 4px;
+      font-size: 15px;
+    }
   }
 }
 
@@ -373,30 +401,23 @@
 
   .totals {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     margin-inline: -16px;
-    padding: 12px 16px;
+    padding: 10px 16px 12px 76px;
 
     .button--big {
       grid-column: 1;
+      min-height: 48px;
     }
   }
 
   .totals__numbers {
     justify-content: space-between;
-  }
+    gap: 12px;
 
-  .totals__buttons {
-    grid-column: 1;
-    order: 3;
-
-    .button {
-      flex: 1;
-      padding-inline: 6px;
+    dd {
+      font-size: 22px;
     }
-  }
-
-  .totals__note {
-    order: 4;
   }
 
   .spread__load {
