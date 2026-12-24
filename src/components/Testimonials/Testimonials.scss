@@ -9,7 +9,7 @@
 	&__wrapper {
 		width: 90%;
 		margin: 0 auto;
-		padding: 5em 0 7em;
+		padding: 4em 0 5em;
 	}
 
 	&__title {
@@ -18,11 +18,11 @@
 		font-size: 5rem;
 		font-style: italic;
 		color: $white;
-		font-weight: 500;
+		font-weight: 700;
 	}
 
 	&__box {
-		height: 350px;
+		min-height: 250px;
 		width: 100%;
 		padding: 0.8em;
 		margin-bottom: 1em;
@@ -40,7 +40,7 @@
 	&__img {
 		width: 90px;
 		height: 90px;
-		margin: 1em 0 2em;
+		margin: 0.5em 0 1em;
 		padding: 0.2em;
 		object-fit: cover;
 		border-radius: 50%;
@@ -100,7 +100,7 @@
 @media (min-width: 1300px) {
 	.testimonials {
 		&__box {
-			height: 300px;
+			min-height: 270px;
 		}
 	}
 }

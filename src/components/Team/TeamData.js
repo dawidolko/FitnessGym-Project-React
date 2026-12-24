@@ -18,8 +18,8 @@ const teamData = [
   {
     id: 3,
     img: team3,
-    alt: "Photo of the fitness expert - Michael Green.",
-    name: "Michael Green",
+    alt: "Photo of the fitness expert - Megan Green.",
+    name: "Megan Green",
   },
 ];
 

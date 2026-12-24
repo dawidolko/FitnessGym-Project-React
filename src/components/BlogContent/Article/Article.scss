@@ -3,7 +3,7 @@
 .article {
 	@include flexCenter(column);
 	padding: 3em 0;
-	background-color: aliceblue;
+	background-color: #f2f4f3;
 
 	&__container {
 		max-width: 800px;

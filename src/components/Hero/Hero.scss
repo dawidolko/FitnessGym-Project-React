@@ -2,7 +2,7 @@
 
 .hero {
 	&__img {
-		height: 50vh;
+		height: 38vh;
 		background: url("../../assets/hero.webp") rgba(0, 0, 0, 0.8);
 		background-blend-mode: darken;
 		background-size: cover;
@@ -12,13 +12,13 @@
 	&__title {
 		@include flexCenter(row);
 		height: 100%;
-		color: rgb(66, 66, 66);
+		color: $white;
 		font-size: 5rem;
 		font-style: italic;
 	}
 
 	&__img-blog {
-		height: 50vh;
+		height: 38vh;
 		background: url("../../assets/hero_blog.webp") rgba(0, 0, 0, 0.8);
 		background-blend-mode: darken;
 		background-size: cover;

@@ -13,25 +13,25 @@ const Counter = () => {
       {inView && (
         <div className="counter__box">
           <CountUp end={1200} duration={3} className="counter__number" />
-          <p className="counter__text">Total Member</p>
+          <p className="counter__text">Members</p>
         </div>
       )}
       {inView && (
         <div className="counter__box">
           <CountUp end={500} duration={4} className="counter__number" />
-          <p className="counter__text">Equipment</p>
+          <p className="counter__text">Machines and weights</p>
         </div>
       )}
       {inView && (
         <div className="counter__box">
           <CountUp end={150} duration={4} className="counter__number" />
-          <p className="counter__text">Total Trainer</p>
+          <p className="counter__text">Trainers</p>
         </div>
       )}
       {inView && (
         <div className="counter__box">
           <CountUp end={30} duration={4} className="counter__number" />
-          <p className="counter__text">Win Awards</p>
+          <p className="counter__text">Awards</p>
         </div>
       )}
     </section>

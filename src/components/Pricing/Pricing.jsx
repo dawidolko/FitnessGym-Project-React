@@ -17,7 +17,7 @@ const Pricing = () => {
 			ref={ref}
 			className="pricing"
 		>
-			<h2 className="pricing__title">Best Pricing Plan For You</h2>
+			<h2 className="pricing__title">Choose your plan</h2>
 			<div className="pricing__container ">
 				{pricingData.map((data) => (
 					<PricingItem key={data.id} {...data} />

@@ -15,8 +15,8 @@ const About = () => {
       <Team />
       <FixedBg
         cName="fixed__secondary"
-        text="Welcome To FitnessGym…"
-        title="… Your ultimate partner for achieving fitness goals"
+        text="Welcome to FitnessGym"
+        title="Train with coaches who know you"
       />
       <Message />
     </AnimatedPage>

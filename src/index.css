@@ -12,7 +12,7 @@ html {
 }
 
 body {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   font-family: "Open Sans", sans-serif;
   line-height: 1.5;
   background-color: #f9f9f9;
@@ -44,7 +44,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Lato", sans-serif;
+  font-family: "Montserrat", "Open Sans", sans-serif;
   margin-bottom: 1.2rem;
 }
 
@@ -55,7 +55,7 @@ a {
 }
 
 a:hover {
-  color: #0077cc;
+  color: #277350;
 }
 
 img {
@@ -76,7 +76,7 @@ select {
 button {
   border: 1px solid transparent;
   border-radius: 4px;
-  background-color: #0077cc;
+  background-color: #277350;
   color: white;
   padding: 0.8rem 1.6rem;
   cursor: pointer;

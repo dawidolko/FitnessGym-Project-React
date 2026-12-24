@@ -1,13 +1,13 @@
 @import "../../global.scss";
 
 .contact {
-	padding: 6em 0;
-	background-color: aliceblue;
+	padding: 4em 1em;
+	background-color: #f2f4f3;
 
 	&__boxes {
 		@include flexCenter(column);
-		gap: 4em;
-		margin-bottom: 6em;
+		gap: 2em;
+		margin-bottom: 3.5em;
 	}
 
 	&__box {
@@ -43,6 +43,7 @@
 
 	&__img {
 		width: 500px;
+		max-width: 100%;
 		max-height: 600px;
 		object-fit: cover;
 	}
@@ -52,6 +53,7 @@
 		flex-direction: column;
 		gap: 1em;
 		height: auto;
+		width: 100%;
 		max-width: 600px;
 		padding: 0 1em 1.5em;
 	}

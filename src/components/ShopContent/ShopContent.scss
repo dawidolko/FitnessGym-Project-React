@@ -2,7 +2,7 @@
 
 .shop {
 	@include flexCenter(column);
-	padding: 5em 1em;
+	padding: 4em 1em;
 
 	&__title {
 		margin-bottom: 1em;
@@ -14,7 +14,7 @@
 		@include flexCenter(row);
 		flex-wrap: wrap;
 		gap: 0.5em;
-		margin-bottom: 4em;
+		margin-bottom: 2.5em;
 	}
 
 	&__buttons > *,
@@ -27,7 +27,7 @@
 	}
 
 	&__navigate {
-		margin-top: 4em;
+		margin-top: 2.5em;
 		background-color: $main;
 		font-size: inherit;
 	}
@@ -35,12 +35,14 @@
 	&__products {
 		@include flexCenter(row);
 		flex-wrap: wrap;
-		gap: 3em;
+		gap: 1.8em;
 	}
 
 	&__product {
 		@include flexCenter(column);
 		position: relative;
+		width: 100%;
+		max-width: 285px;
 		padding: 1.5em;
 		box-shadow: 0 0 9px rgba(0, 0, 0, 0.185);
 	}

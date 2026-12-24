@@ -7,7 +7,6 @@ import Counter from "../components/Counter/Counter";
 import Team from "../components/Team/Team";
 import Testimonials from "../components/Testimonials/Testimonials";
 import CallBack from "../components/CallBack/CallBack";
-import LogoSlider from "../components/LogoSlider/LogoSlider";
 import NewProducts from "../components/NewProducts/NewProducts";
 
 const Home = () => {
@@ -20,20 +19,19 @@ const Home = () => {
       </div>
       <FixedBg
         cName="fixed"
-        text="WHATEVER YOUR MOOD IS…"
-        title="… We’ve got a Fitness Class tailored for you!"
+        text="Whatever your mood is"
+        title="We have a class made for it"
       />
       <NewProducts />
       <Counter />
       <Team />
       <FixedBg
         cName="fixed__secondary"
-        text="Welcome To FitnessGym…"
-        title="… Your ultimate partner for achieving fitness goals"
+        text="Welcome to FitnessGym"
+        title="Train with coaches who know you"
       />
       <Pricing />
       <Testimonials />
-      <LogoSlider />
       <CallBack />
     </AnimatedPage>
   );

@@ -17,7 +17,7 @@ const Team = () => {
 			animate={isInView ? "animate" : "initial"}
 			ref={ref}
 		>
-			<h2 className="team__title">Meet With Expert Trainers</h2>
+			<h2 className="team__title">Meet the trainers</h2>
 			<motion.div
 				variants={AnimationVariants.slideIn}
 				initial="initial"

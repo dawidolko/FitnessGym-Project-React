@@ -34,7 +34,7 @@ const Testimonials = () => {
 	return (
 		<section className="testimonials">
 			<div className="testimonials__wrapper">
-				<h2 className="testimonials__title">What Our Client Say's About Us</h2>
+				<h2 className="testimonials__title">What our members say</h2>
 				<Slider {...sliderSettings}>
 					{testimonialsData.map((item) => (
 						<TestimonialsItem {...item} key={item.id} />

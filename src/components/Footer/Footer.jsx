@@ -65,19 +65,19 @@ const Footer = () => {
                 href="https://maps.app.goo.gl/jKPN2oKWiUrcJuuD9"
                 target="_blank"
                 rel="noopener noreferrer">
-                38 Park Avenue New York
+                38 Fitness Street, New York
               </a>
             </div>
             <div className="footer__contact">
               <AiFillMail className="footer__icon" />
               <a className="footer__link" href="mailto:info@example.com">
-                FitnessGym@gmail.com
+                contact@fitnessgym.com
               </a>
             </div>
             <div className="footer__contact">
               <AiFillPhone className="footer__icon" />
-              <a className="footer__link" href="tel:+1231234567890">
-                (123) 1234 567 890
+              <a className="footer__link" href="tel:1234567890">
+                (123) 456 7890
               </a>
             </div>
           </div>

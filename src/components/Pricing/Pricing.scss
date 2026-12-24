@@ -1,10 +1,10 @@
 @import "../../global.scss";
 
 .pricing {
-	padding: 4em 0 8em;
+	padding: 3em 0 5em;
 
 	&__title {
-		margin-bottom: 1em;
+		margin-bottom: 0.4em;
 		padding: 0.5em;
 		text-align: center;
 		font-size: 4rem;
@@ -46,7 +46,7 @@
 	}
 
 	&__price {
-		color: $main;
+		color: $main-on-dark;
 		font-size: 5rem;
 		font-weight: 600;
 	}
@@ -123,7 +123,7 @@
 		}
 
 		&__title {
-			font-size: 6rem;
+			font-size: 5rem;
 		}
 	}
 }
