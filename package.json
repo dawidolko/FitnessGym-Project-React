@@ -1,24 +1,44 @@
 {
   "name": "fitnessgym",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "private": true,
   "homepage": "https://fitnessgym.dawidolko.pl",
   "dependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "formik": "^2.4.5",
+    "framer-motion": "^10.16.4",
+    "icons": "^1.0.0",
+    "input-mask": "^1.1.20",
     "react": "^18.2.0",
+    "react-countup": "^6.4.2",
     "react-dom": "^18.2.0",
+    "react-icons": "^4.11.0",
+    "react-input-mask": "^2.0.4",
+    "react-intersection-observer": "^9.5.2",
+    "react-modal": "^3.16.1",
     "react-router-dom": "^6.17.0",
+    "react-router-scroll-position": "^2.1.4",
+    "react-router-scroll-to-top": "^1.2.1",
     "react-scripts": "5.0.1",
-    "sass": "^1.69.5"
+    "react-scroll-up": "^1.4.0",
+    "react-scrollama": "^2.3.3",
+    "react-slick": "^0.29.0",
+    "react-spring": "^9.7.3",
+    "sass": "^1.69.5",
+    "slick-carousel": "^1.8.1",
+    "web-vitals": "^2.1.4",
+    "yup": "^1.3.2"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build && node scripts/prerender.mjs",
-    "test": "react-scripts test --watchAll=false",
+    "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "og": "node scripts/og.mjs",
-    "test:watch": "react-scripts test"
+    "optimize:images": "node scripts/optimize-images.js"
   },
   "eslintConfig": {
     "extends": [
@@ -40,9 +60,8 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@testing-library/react": "^13.4.0",
     "gh-pages": "^6.3.0",
-    "playwright-core": "^1.56.1"
-  },
-  "description": "FitnessGym: workout builder with a timer, one-rep max and calorie calculators and a class timetable in a demonstration gym website"
+    "playwright-core": "^1.56.1",
+    "sharp": "^0.33.2"
+  }
 }

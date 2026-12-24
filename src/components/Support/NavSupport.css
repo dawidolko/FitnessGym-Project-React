@@ -1,0 +1,236 @@
+/*
+ * Navbar support entry and its dropdown panel on the dark FitnessGym bar,
+ * plus the section at the end of the phone menu. Between 768 and 1100 px
+ * the label hides and the heart stays, so the nav never wraps.
+ */
+.navbar__support .nsup,
+.navbar__support .nsup-menu {
+  --nsup-fg: #ffffff;
+  --nsup-muted: rgba(255, 255, 255, 0.75);
+  --nsup-bg: #161616;
+  --nsup-hover: #292525;
+  --nsup-border: rgba(255, 255, 255, 0.45);
+  --nsup-accent: #46b585;
+  --nsup-focus: #46b585;
+  --nsup-radius: 8px;
+}
+
+.navbar__support .nsup {
+  display: none;
+}
+
+.navbar__support .nsup-menu {
+  width: min(320px, calc(100vw - 32px));
+}
+
+/* The phone menu grows with the support section instead of clipping it. */
+@media (max-width: 767px) {
+  .navbar__links {
+    height: auto;
+    min-height: 45vh;
+    padding: 1.5em 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar__support .nsup {
+    display: inline-flex;
+  }
+
+  .navbar__support .nsup-menu {
+    display: none;
+  }
+}
+
+.nsup {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.nsup .nsup__btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 40px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--nsup-border);
+  border-radius: var(--nsup-pill-radius, 999px);
+  background: transparent;
+  color: var(--nsup-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nsup .nsup__btn:hover,
+.nsup .nsup__btn[aria-expanded='true'] {
+  border-color: var(--nsup-accent);
+  background: var(--nsup-hover);
+}
+
+.nsup .nsup__btn:focus-visible {
+  outline: 2px solid var(--nsup-focus, var(--nsup-accent));
+  outline-offset: 2px;
+}
+
+.nsup .nsup__btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #db61a2;
+}
+
+.nsup .nsup__panel {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  width: 272px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border: 1px solid var(--nsup-border);
+  border-radius: var(--nsup-radius, 12px);
+  background: var(--nsup-bg);
+  color: var(--nsup-fg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+  text-align: left;
+}
+
+.nsup .nsup__panel[hidden] {
+  display: none;
+}
+
+.nsup .nsup__lead,
+.nsup-menu .nsup__lead {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--nsup-fg);
+}
+
+.nsup .nsup__opt,
+.nsup-menu .nsup__opt {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--nsup-radius, 12px) - 4px);
+  color: var(--nsup-fg);
+  text-decoration: none;
+  text-align: left;
+}
+
+.nsup .nsup__opt + .nsup__opt {
+  margin-top: 4px;
+}
+
+.nsup .nsup__opt:hover,
+.nsup-menu .nsup__opt:hover {
+  border-color: var(--nsup-border);
+  background: var(--nsup-hover);
+  color: var(--nsup-fg);
+  text-decoration: none;
+}
+
+.nsup .nsup__opt:focus-visible,
+.nsup-menu .nsup__opt:focus-visible {
+  outline: 2px solid var(--nsup-focus, var(--nsup-accent));
+  outline-offset: 1px;
+}
+
+.nsup .nsup__opt svg,
+.nsup-menu .nsup__opt svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.nsup .nsup__opt span,
+.nsup-menu .nsup__opt span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nsup .nsup__opt strong,
+.nsup-menu .nsup__opt strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nsup .nsup__opt small,
+.nsup-menu .nsup__opt small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--nsup-muted, var(--nsup-fg));
+}
+
+.nsup-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nsup-border);
+}
+
+.nsup-menu .nsup__opt {
+  justify-content: flex-start;
+  width: 100%;
+  border-color: var(--nsup-border);
+  background: var(--nsup-bg);
+}
+
+.nsup .nsup__sr,
+.nsup-menu .nsup__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .nsup .nsup__btn {
+    padding: 6px;
+    justify-content: center;
+  }
+
+  .nsup .nsup__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsup .nsup__btn {
+    transition: none;
+  }
+}

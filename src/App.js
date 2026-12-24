@@ -1,56 +1,76 @@
-/* The shell of the site and its pages. */
-import { Route, Routes } from "react-router-dom";
-import { useHead } from "./lib/useHead";
-import { CartProvider } from "./lib/cart";
-import Header from "./ui/Header";
-import Footer from "./ui/Footer";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar/Navbar";
 import Home from "./pages/Home";
-import Workouts from "./pages/Workouts";
-import OneRepMax from "./pages/OneRepMax";
-import Calories from "./pages/Calories";
-import Timetable from "./pages/Timetable";
 import About from "./pages/About";
+import Faq from "./pages/Faq";
 import Blog from "./pages/Blog";
-import Post from "./pages/Post";
+import BlogId from "./components/BlogContent/Article/Article";
+import Contact from "./pages/Contact";
+import Footer from "./components/Footer/Footer";
+import NotFound from "./components/NotFound/NotFound";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
-import Faq from "./pages/Faq";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+import ShopContext from "./components/ShopContext/ShopContext";
+import routesMeta from "./routes-meta.json";
 
-const skip = (event) => {
-  event.preventDefault();
-  const main = document.getElementById("main-content");
-  main.focus();
-  main.scrollIntoView();
-};
+function App() {
+  const location = useLocation();
 
-export default function App() {
-  useHead();
+  useEffect(() => {
+    const path = location.pathname.replace(/\/?$/, "/");
+    const route = routesMeta.find((item) => item.path === path);
+    document.title = route ? route.title : "Page Not Found | FitnessGym Gym Website";
+  }, [location.pathname]);
+
   return (
-    <CartProvider>
-      <a className="skip" href="#main-content" onClick={skip}>
+    <ShopContext>
+      {/*
+        First focusable element on every route: lets a keyboard user skip the
+        navigation and land on the page content.
+
+        The href alone moves the caret but leaves the viewport where it was,
+        because <main> starts immediately under the fixed navbar — visually
+        nothing happened. Setting focus and scrolling by hand makes the jump
+        obvious for sighted keyboard users as well as screen reader users.
+      */}
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          /*
+             Prefer the first section after the hero. <main> begins at the hero
+             banner, so focusing it left the viewport exactly where it started
+             and the skip link looked broken. Falling back to <main> keeps the
+             link working on routes that have no hero.
+          */
+          const target =
+            document.getElementById("main-start") ||
+            document.getElementById("main-content");
+          if (!target) return;
+          target.focus();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}>
         Skip to main content
       </a>
-      <Header />
+      <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/workouts" element={<Workouts />} />
-          <Route path="/one-rep-max" element={<OneRepMax />} />
-          <Route path="/calories" element={<Calories />} />
-          <Route path="/timetable" element={<Timetable />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:id" element={<Post />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
+        <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:id" element={<BlogId />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-    </CartProvider>
+    </ShopContext>
   );
 }
+
+export default App;
