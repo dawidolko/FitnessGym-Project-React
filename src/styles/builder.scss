@@ -1,0 +1,405 @@
+/* Workout builder: the plan with its totals on the left, the exercise library on the right. */
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  align-items: start;
+  gap: 48px;
+
+  main > & {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+}
+
+.builder__plan {
+  display: grid;
+  gap: 48px;
+  min-width: 0;
+}
+
+.plan__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px 224px;
+  align-items: end;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.plan__row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan__figure {
+  grid-row: span 2;
+  width: 112px;
+  height: 124px;
+  background: var(--court);
+}
+
+.plan__name {
+  align-self: center;
+
+  p {
+    margin-top: 2px;
+    color: var(--soft);
+    font-size: 16px;
+  }
+}
+
+.plan__buttons {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1;
+  align-items: center;
+}
+
+.plan__fields {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.plan__empty {
+  padding: 48px 0;
+  color: var(--soft);
+}
+
+.plan__add {
+  display: none;
+  margin-top: 20px;
+}
+
+.totals {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px 20px;
+  background: var(--band);
+  color: #fff;
+
+  :focus-visible {
+    outline-color: var(--yellow);
+  }
+
+  .button--line {
+    color: #fff;
+  }
+}
+
+.totals__numbers {
+  display: flex;
+  gap: 28px;
+
+  dt {
+    color: #b9cdc5;
+    font-size: 14px;
+  }
+
+  dd {
+    font-size: 28px;
+    font-weight: 800;
+    font-stretch: 114%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  small {
+    font-size: 15px;
+    font-weight: 500;
+    font-stretch: 100%;
+  }
+}
+
+.totals__buttons {
+  display: flex;
+  order: -1;
+  grid-column: 2;
+  gap: 8px;
+
+  .button {
+    padding-inline: 12px;
+    border-color: rgb(255 255 255 / 45%);
+    font-size: 15px;
+  }
+}
+
+.totals .button--big {
+  grid-column: 3;
+}
+
+.totals__numbers {
+  order: -2;
+}
+
+.totals__note {
+  grid-column: 1 / -1;
+  color: #dff0e9;
+  font-size: 15px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.spread {
+  ul {
+    margin-top: 20px;
+    border-top: 2px solid var(--ink);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) 32px;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  strong {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+
+.spread__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  i {
+    width: 10px;
+    height: 22px;
+    background: var(--strength);
+  }
+}
+
+.spread__load {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--court);
+  color: #fff;
+
+  h3 {
+    margin-bottom: 16px;
+  }
+
+  .load {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}
+
+.saved {
+  h3 {
+    margin-top: 0;
+  }
+
+  > h3 {
+    margin-top: 32px;
+  }
+}
+
+.saved__plans,
+.saved__log {
+  margin-top: 16px;
+  border-top: 2px solid var(--ink);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  p {
+    color: var(--soft);
+    font-size: 16px;
+  }
+}
+
+.saved__log li {
+  justify-content: space-between;
+  min-height: 44px;
+
+  span:nth-child(2) {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  time,
+  span:last-child {
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  time {
+    width: 112px;
+  }
+}
+
+.library {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 16px;
+  max-height: calc(100vh - 112px);
+  scroll-margin-top: 88px;
+
+  .chip {
+    min-height: 40px;
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+}
+
+.library__none {
+  color: var(--soft);
+}
+
+.library__list {
+  overflow-y: auto;
+  border-top: 2px solid var(--ink);
+  overscroll-behavior: contain;
+
+  li {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 4px 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--soft);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .button {
+    padding-inline: 10px 12px;
+  }
+}
+
+.library__figure {
+  width: 80px;
+  height: 88px;
+  background: var(--court);
+}
+
+@media (max-width: 1160px) {
+  .builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .library {
+    position: static;
+    max-height: none;
+  }
+
+  .library__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    column-gap: 32px;
+  }
+
+  .plan__add {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .plan__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    h2 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .plan__row {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .plan__figure {
+    grid-row: 1;
+    width: 72px;
+    height: 80px;
+  }
+
+  .plan__name p {
+    font-size: 15px;
+  }
+
+  .plan__buttons .icon-button {
+    width: 36px;
+  }
+
+  .plan__fields {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .stepper--small .stepper__box {
+    grid-template-columns: 44px minmax(0, 1fr) auto 44px;
+  }
+
+  .totals {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -16px;
+    padding: 12px 16px;
+
+    .button--big {
+      grid-column: 1;
+    }
+  }
+
+  .totals__numbers {
+    justify-content: space-between;
+  }
+
+  .totals__buttons {
+    grid-column: 1;
+    order: 3;
+
+    .button {
+      flex: 1;
+      padding-inline: 6px;
+    }
+  }
+
+  .totals__note {
+    order: 4;
+  }
+
+  .spread__load {
+    padding: 20px 16px;
+  }
+}

@@ -1,0 +1,147 @@
+/* Colours of the moving figure and of the barbell. Plates keep the colours used in competition. */
+.lifter {
+  width: 100%;
+  height: 100%;
+
+  &__armBackUpper,
+  &__armBackFore,
+  &__legBackThigh,
+  &__legBackShin {
+    fill: #7c4a32;
+  }
+
+  &__armUpper,
+  &__armFore,
+  &__handDot,
+  &__shinSkin,
+  &__thighSkin,
+  &__neck,
+  &__head {
+    fill: #a5653f;
+  }
+
+  &__trunk,
+  &__sleeve {
+    fill: var(--yellow);
+  }
+
+  &__shorts,
+  &__seat,
+  &__bell,
+  &__rail {
+    fill: #0a2a21;
+  }
+
+  &__shoe,
+  &__band {
+    fill: #fff;
+  }
+
+  &__shoeBack {
+    fill: #c9d2ce;
+  }
+
+  &__hair {
+    fill: #1b1410;
+  }
+
+  &__hub {
+    fill: #dfe5e2;
+  }
+
+  &__ring {
+    fill: rgb(0 0 0 / 18%);
+  }
+
+  &__floor {
+    stroke: #fff;
+    stroke-width: 5;
+  }
+
+  &__plate {
+    fill: #d7263d;
+
+    &.plate-20 {
+      fill: #2558c9;
+    }
+
+    &.plate-15 {
+      fill: #f2c200;
+    }
+
+    &.plate-10 {
+      fill: #2fae66;
+    }
+
+    &.plate-5,
+    &.plate-1_25 {
+      fill: #e9eeec;
+    }
+  }
+}
+
+.barbell {
+  &__bar {
+    fill: #b9c4bf;
+  }
+
+  &__sleeve {
+    fill: #dfe6e3;
+  }
+
+  &__collar {
+    fill: #8b9a94;
+  }
+
+  &__shade {
+    fill: rgb(0 0 0 / 16%);
+  }
+}
+
+.tone-red {
+  fill: #d7263d;
+}
+
+.tone-blue {
+  fill: #2558c9;
+}
+
+.tone-yellow {
+  fill: #f2c200;
+}
+
+.tone-green {
+  fill: #2fae66;
+}
+
+.tone-white {
+  fill: #f4f7f6;
+}
+
+.tone-steel {
+  fill: #9aa8a2;
+}
+
+.barbell__plate.is-new {
+  animation: slide-on 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+@keyframes slide-on {
+  from {
+    transform: translateX(120px);
+    opacity: 0;
+  }
+}
+
+.load {
+  svg {
+    width: 100%;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+  }
+}

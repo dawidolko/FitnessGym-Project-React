@@ -1,67 +1,19 @@
 [
-  {
-    "path": "/",
-    "title": "FitnessGym | Gym Classes, Trainers and Memberships",
-    "description": "FitnessGym is a demo gym website with training classes, expert trainers, membership plans, a supplement shop and a fitness blog, built with React."
-  },
-  {
-    "path": "/about/",
-    "title": "About FitnessGym | Trainers, Classes and Our Story",
-    "description": "Meet the FitnessGym team: who we are, how we train, the experts who lead the classes and what members can expect from the gym."
-  },
-  {
-    "path": "/shop/",
-    "title": "FitnessGym Shop | Protein, Creatine and Pre-Workout",
-    "description": "Browse the FitnessGym shop for protein, creatine, pre-workout and other supplements, then add products to your cart in a few clicks."
-  },
-  {
-    "path": "/faq/",
-    "title": "FitnessGym FAQ | Answers About Training and Membership",
-    "description": "Answers to the questions FitnessGym hears most often about memberships, opening hours, classes, trainers and getting started at the gym."
-  },
-  {
-    "path": "/blog/",
-    "title": "FitnessGym Blog | Training, Nutrition and Fitness Tips",
-    "description": "Read the FitnessGym blog for practical advice on planning workouts, building strength, eating well and staying consistent with your goals."
-  },
-  {
-    "path": "/contact/",
-    "title": "Contact FitnessGym | Location, Phone and Email",
-    "description": "Get in touch with FitnessGym: find the location on the map, call or email the team, or send a message with the contact form on this page."
-  },
-  {
-    "path": "/cart/",
-    "title": "Your Shopping Cart | FitnessGym Supplement Shop",
-    "description": "Review the products in your FitnessGym shop cart, change quantities, check the total amount and confirm your order when you are ready."
-  },
-  {
-    "path": "/blog/1/",
-    "title": "Maximize Your Gym Time Effectively | FitnessGym Blog",
-    "description": "How to make the most of your gym time: plan each session carefully, set clear objectives and stay focused on the exercises that matter."
-  },
-  {
-    "path": "/blog/2/",
-    "title": "All You Need to Know About Fitness | FitnessGym Blog",
-    "description": "The fundamentals of fitness explained: workout routines, nutrition and recovery, and how they work together for a healthier lifestyle."
-  },
-  {
-    "path": "/blog/3/",
-    "title": "Fitness: A Path to a Sharper Mind | FitnessGym Blog",
-    "description": "Regular exercise does more than build muscle. Read how staying active supports focus, memory and mood in everyday life."
-  },
-  {
-    "path": "/blog/4/",
-    "title": "Start Your Fitness Journey Today | FitnessGym Blog",
-    "description": "Why today is the right day to begin: simple first steps for starting a fitness routine and building habits that last."
-  },
-  {
-    "path": "/blog/5/",
-    "title": "Personal Training: Where to Begin | FitnessGym Blog",
-    "description": "New to personal training? Learn what to expect, how to set goals with a trainer and how to get the most from your first sessions."
-  },
-  {
-    "path": "/blog/6/",
-    "title": "Train Like a Champion | FitnessGym Blog",
-    "description": "Adopt the habits of elite athletes: structured training, proper recovery and the discipline that unlocks your peak performance."
-  }
+  { "path": "/", "name": "Home", "title": "Workout Planner, Timer and Gym Classes | FitnessGym", "description": "Build a gym workout from moving exercises, train with a set and rest timer, estimate your one-rep max and find a class. A demonstration gym website.", "og": "home" },
+  { "path": "/workouts/", "name": "Workout builder", "title": "Workout Builder with a Timer and Print | FitnessGym", "description": "Put a workout together from ten animated exercises, set reps, weights and rests, then follow the timer or print the plan. Saved on your device.", "og": "workouts" },
+  { "path": "/one-rep-max/", "name": "One-rep max", "title": "One-Rep Max Calculator, Three Formulas | FitnessGym", "description": "Estimate your one-rep max with Epley, Brzycki and Lombardi side by side, then see training weights and which plates to load, in kg or lb.", "og": "one-rep-max" },
+  { "path": "/calories/", "name": "Calories", "title": "Calorie Calculator, Mifflin-St Jeor | FitnessGym", "description": "Work out how many calories you need in a day with the Mifflin-St Jeor equation. Every step is shown, with protein, fat and carbohydrate in grams.", "og": "calories" },
+  { "path": "/timetable/", "name": "Timetable", "title": "Gym Class Timetable with Filters | FitnessGym", "description": "Twenty-two strength, conditioning, boxing and mobility classes in one week. Filter by trainer or time and keep your own week on your device.", "og": "timetable" },
+  { "path": "/about/", "name": "Hall and trainers", "title": "Training Hall, Trainers and Memberships | FitnessGym", "description": "Four rooms, three trainers and the example memberships of FitnessGym, and a plain note about what is real on this demonstration website.", "og": "about" },
+  { "path": "/blog/", "name": "Blog", "title": "Gym Training Blog for Beginners | FitnessGym", "description": "Six short texts on session length, sets and reps, the first four weeks, personal training and adding weight, each with something to do today.", "og": "blog" },
+  { "path": "/blog/1/", "name": "How long should a gym session be?", "title": "How Long Should a Gym Session Be? | FitnessGym", "description": "Most useful gym sessions take 45 to 70 minutes. See where the time goes, how to finish in 45 minutes and when a longer training is fine.", "og": "blog" },
+  { "path": "/blog/2/", "name": "Sets, reps and rest for every goal", "title": "Sets, Reps and Rest for Every Goal | FitnessGym", "description": "How many sets and repetitions for strength, muscle or endurance, how heavy, and how long to rest between them. One table and the reasons.", "og": "blog" },
+  { "path": "/blog/3/", "name": "What exercise does for your mind", "title": "What Exercise Does for Your Mind | FitnessGym", "description": "What training really does for mood, sleep and attention, what is less certain, and how much movement a week the WHO recommends for adults.", "og": "blog" },
+  { "path": "/blog/4/", "name": "Your first four weeks in the gym", "title": "First Four Weeks in the Gym, a Plan | FitnessGym", "description": "A beginner gym plan for the first month: two trainings a week, four movements, what to change each week and a rule for the bad days.", "og": "blog" },
+  { "path": "/blog/5/", "name": "Your first personal training session", "title": "First Personal Training Session | FitnessGym", "description": "What a personal trainer asks in the first session, which questions to ask back, what the hour looks like and how to tell that it was good.", "og": "blog" },
+  { "path": "/blog/6/", "name": "Progressive overload without guessing", "title": "Progressive Overload, Step by Step | FitnessGym", "description": "How to add weight for months with double progression, small plates and easier weeks, with an example from 40 to 42.5 kilograms.", "og": "blog" },
+  { "path": "/shop/", "name": "Example shop", "title": "Example Supplement Shop and Cart | FitnessGym", "description": "A working example of a small gym shop: protein, creatine and pre-workout with filters, price per kilogram and a cart. Nothing is for sale.", "og": "home" },
+  { "path": "/cart/", "name": "Cart", "title": "Your Cart in the Example Shop | FitnessGym", "description": "The basket of the FitnessGym example shop. Change quantities and see the total. It stays on your device and nothing can be ordered.", "og": "home", "noindex": true },
+  { "path": "/faq/", "name": "Questions", "title": "Gym Questions for Beginners, Answered | FitnessGym", "description": "What to bring to the first training, which class suits a beginner, how often to train, what the memberships include and how the website works.", "og": "about" },
+  { "path": "/contact/", "name": "Contact", "title": "Contact the Author of This Website | FitnessGym", "description": "FitnessGym is a demonstration without a reception. Here is how to reach Dawid Olko, who made it, or report a problem on GitHub.", "og": "about" }
 ]

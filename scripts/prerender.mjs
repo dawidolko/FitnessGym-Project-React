@@ -14,7 +14,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { site, routes, notFound } from "./routes.mjs";
+import { LASTMOD, site, routes, notFound } from "./routes.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(here, "..", site.outDir);
@@ -58,14 +58,14 @@ function jsonLd(route) {
 
 function headTags(route) {
   const url = site.origin + route.path;
-  const image = site.origin + site.image;
+  const image = site.origin + route.image;
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}"/>`,
-    route.noindex ? `<meta name="robots" content="noindex"/>` : `<link rel="canonical" href="${url}"/>`,
-    `<meta property="og:type" content="website"/>`,
+    route.noindex ? `<meta name="robots" content="noindex, follow"/>` : `<link rel="canonical" href="${url}"/>`,
+    `<meta property="og:type" content="${/^\/blog\/\d/.test(route.path) ? "article" : "website"}"/>`,
     `<meta property="og:site_name" content="${escapeHtml(site.name)}"/>`,
     `<meta property="og:locale" content="${site.locale}"/>`,
     `<meta property="og:title" content="${title}"/>`,
@@ -74,7 +74,7 @@ function headTags(route) {
     `<meta property="og:image" content="${image}"/>`,
     `<meta property="og:image:width" content="1200"/>`,
     `<meta property="og:image:height" content="630"/>`,
-    `<meta property="og:image:alt" content="${escapeHtml(site.imageAlt)}"/>`,
+    `<meta property="og:image:alt" content="${title}"/>`,
     `<meta name="twitter:card" content="summary_large_image"/>`,
     `<meta name="twitter:title" content="${title}"/>`,
     `<meta name="twitter:description" content="${description}"/>`,
@@ -83,7 +83,7 @@ function headTags(route) {
   ].join("");
 }
 
-function render(route, body, css) {
+function render(route, body) {
   const stripped = shell
     .replace(/<title>[\s\S]*?<\/title>/, "")
     .replace(/<meta[^>]+name=["']description["'][^>]*>/g, "")
@@ -91,9 +91,8 @@ function render(route, body, css) {
     .replace(/<meta[^>]+property=["'](?:og|twitter):[^>]*>/g, "")
     .replace(/<meta[^>]+name=["']twitter:[^>]*>/g, "")
     .replace(/<script[^>]+application\/ld\+json[\s\S]*?<\/script>/g, "");
-  const style = css ? `<style data-prerender>${css}</style>` : "";
   return stripped
-    .replace("</head>", () => `${headTags(route)}${style}</head>`)
+    .replace("</head>", () => `${headTags(route)}</head>`)
     .replace(new RegExp(`(<div id="${site.rootId}">)\\s*(</div>)`), (_, open, close) => open + body + close);
 }
 
@@ -118,11 +117,7 @@ async function capture(browser, origin, address) {
   await page.waitForTimeout(500);
   const result = await page.evaluate((id) => {
     const root = document.getElementById(id);
-    const css = [...document.styleSheets]
-      .filter((sheet) => !sheet.href)
-      .flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText))
-      .join("");
-    return { html: root.innerHTML, css, headings: root.querySelectorAll("h1").length };
+    return { html: root.innerHTML, headings: root.querySelectorAll("h1").length };
   }, site.rootId);
   await page.close();
   return result;
@@ -130,7 +125,8 @@ async function capture(browser, origin, address) {
 
 function sitemap() {
   const entries = routes
-    .map((route) => `  <url><loc>${site.origin}${route.path}</loc></url>`)
+    .filter((route) => !route.noindex)
+    .map((route) => `  <url><loc>${site.origin}${route.path}</loc><lastmod>${LASTMOD}</lastmod></url>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
@@ -144,18 +140,18 @@ const browser = await chromium.launch({
 
 let failed = false;
 for (const route of routes) {
-  const { html, css, headings } = await capture(browser, origin, route.path);
+  const { html, headings } = await capture(browser, origin, route.path);
   if (headings !== 1) {
     console.error(`prerender: ${route.path} has ${headings} h1 elements.`);
     failed = true;
   }
   const dir = path.join(out, route.path);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), render(route, html, css));
+  fs.writeFileSync(path.join(dir, "index.html"), render(route, html));
 }
 if (notFound) {
-  const { html, css } = await capture(browser, origin, notFound.probe);
-  fs.writeFileSync(path.join(out, "404.html"), render({ ...notFound, noindex: true }, html, css));
+  const { html } = await capture(browser, origin, notFound.probe);
+  fs.writeFileSync(path.join(out, "404.html"), render({ ...notFound, noindex: true }, html));
 }
 fs.writeFileSync(path.join(out, "sitemap.xml"), sitemap());
 

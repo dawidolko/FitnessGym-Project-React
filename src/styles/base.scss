@@ -1,0 +1,327 @@
+/*
+ * Tokens and plain elements. The look is a sports hall: a painted green floor
+ * with white, yellow and coral lines, dark green ink and wide lettering. The
+ * font faces are in public/index.html, next to their preload.
+ */
+:root {
+  --ground: #f2f6f4;
+  --panel: #ffffff;
+  --ink: #0a2a21;
+  --soft: #435a51;
+  --line: #c6d2cc;
+  --edge: #6f857c;
+  --court: #0f7b5a;
+  --court-deep: #0a5f45;
+  --band: #0a2a21;
+  --yellow: #ffd21f;
+  --coral: #ff5436;
+  --link: #0a6147;
+  --focus: #0a6147;
+  --good: #dcebe4;
+  --strength: #0f7b5a;
+  --engine: #e0a800;
+  --combat: #ff5436;
+  --mobility: #2f6fd6;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --ground: #0b1f18;
+  --panel: #122c23;
+  --ink: #eef5f2;
+  --soft: #aec3ba;
+  --line: #2b4a3e;
+  --edge: #7d978c;
+  --court: #0c6248;
+  --court-deep: #084a36;
+  --band: #071711;
+  --link: #7fdcb8;
+  --focus: #ffd21f;
+  --good: #1a3e31;
+  --strength: #2fb88a;
+  --engine: #ffd21f;
+  --combat: #ff7a61;
+  --mobility: #78a8ff;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.55 "Archivo", "Archivo Fallback", Arial, sans-serif;
+  font-stretch: 100%;
+  overflow-wrap: break-word;
+}
+
+main {
+  display: block;
+  outline: 0;
+}
+
+main > section,
+main > .wrap,
+article > .wrap {
+  margin-block: 96px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(38px, 5.2vw, 76px);
+  font-weight: 800;
+  font-stretch: 120%;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  text-align: left;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: min(1312px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 12px 16px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  transform: translateY(-160%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--solid,
+.icon--mark,
+.icon__half {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Heading on the left, content on the right: the reading sections of the site. */
+.split {
+  display: grid;
+  gap: 24px 64px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+}
+
+.prose {
+  max-width: 68ch;
+
+  > * + * {
+    margin-top: 16px;
+  }
+
+  h2 {
+    margin-top: 48px;
+    font-size: 28px;
+  }
+
+  ul,
+  ol {
+    padding-left: 22px;
+  }
+
+  ul {
+    list-style: square;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  li::marker {
+    color: var(--strength);
+    font-weight: 700;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-top: 2px solid var(--ink);
+  }
+
+  th,
+  td {
+    padding: 12px 24px 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+    line-height: 1.35;
+    vertical-align: top;
+  }
+
+  thead th {
+    color: var(--soft);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  main > section,
+  main > .wrap,
+  article > .wrap {
+    margin-block: 64px;
+  }
+
+  .wrap {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11yp-motion) {
+    scroll-behavior: smooth;
+  }
+}

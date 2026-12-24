@@ -1,0 +1,147 @@
+/* Paper: the workout sheet, the week of classes, and clean articles. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --ground: #fff;
+    --panel: #fff;
+    --ink: #000;
+    --soft: #333;
+    --line: #aaa;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip,
+  .a11yp,
+  .supb,
+  [class*="support-"],
+  .week__filters,
+  .week__state div,
+  .week__tabs,
+  .week__phone,
+  .slot button,
+  .court,
+  .page-head__athlete,
+  .page-head__lead,
+  .crumbs,
+  .split,
+  .more,
+  .builder {
+    display: none !important;
+  }
+
+  main > .wrap,
+  article > .wrap {
+    width: 100%;
+    margin-block: 8mm;
+  }
+
+  .page-head {
+    background: none;
+    color: #000;
+  }
+
+  .page-head__row {
+    display: block;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .page-head__text {
+    padding: 0;
+  }
+
+  .page-head h1 {
+    font-size: 22pt;
+  }
+
+  .week__grid {
+    display: grid !important;
+    gap: 0 3mm;
+  }
+
+  .week__cell {
+    padding-top: 8mm;
+  }
+
+  .slot {
+    padding: 2mm 2mm 2mm 3mm;
+    border: 1px solid #999;
+    font-size: 8pt;
+    print-color-adjust: exact;
+    break-inside: avoid;
+
+    h4,
+    .slot__time {
+      font-size: 9pt;
+    }
+
+    &.is-kept {
+      box-shadow: inset 0 0 0 2px #000;
+    }
+  }
+
+  main:has(.print-sheet) .page-head {
+    display: none;
+  }
+
+  .print-sheet {
+    display: block;
+
+    > p:not(.print-sheet__title) {
+      margin-block: 4mm;
+    }
+
+    table {
+      border-top: 2px solid #000;
+    }
+
+    th,
+    td {
+      padding: 3mm 4mm 3mm 0;
+      border-bottom: 1px solid #999;
+      vertical-align: top;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+
+    small {
+      display: block;
+      max-width: 62mm;
+      margin-top: 1mm;
+      font-size: 9pt;
+    }
+  }
+
+  .print-sheet__title {
+    font-size: 24pt;
+    font-weight: 800;
+    font-stretch: 118%;
+  }
+
+  .print-sheet__boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+
+    i {
+      width: 16mm;
+      height: 11mm;
+      border: 1px solid #000;
+    }
+  }
+}

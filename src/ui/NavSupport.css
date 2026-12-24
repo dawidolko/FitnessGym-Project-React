@@ -1,0 +1,209 @@
+/*
+ * Support entry of the header and its dropdown panel, plus the same pair as
+ * full-width buttons in the phone menu. Colours come from the site's tokens.
+ */
+.nsup,
+.nsup-menu {
+  --nsup-fg: var(--ink);
+  --nsup-muted: var(--soft);
+  --nsup-bg: var(--panel);
+  --nsup-hover: var(--ground);
+  --nsup-border: var(--line);
+  --nsup-accent: var(--focus);
+  --nsup-focus: var(--focus);
+  --nsup-radius: 3px;
+  --nsup-pill-radius: 3px;
+}
+
+.nsup {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.nsup .nsup__btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--nsup-border);
+  border-radius: var(--nsup-pill-radius, 999px);
+  background: transparent;
+  color: var(--nsup-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nsup .nsup__btn:hover,
+.nsup .nsup__btn[aria-expanded='true'] {
+  border-color: var(--nsup-accent);
+  background: var(--nsup-hover);
+}
+
+.nsup .nsup__btn:focus-visible {
+  outline: 2px solid var(--nsup-focus, var(--nsup-accent));
+  outline-offset: 2px;
+}
+
+.nsup .nsup__btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+
+.nsup .nsup__panel {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  width: 272px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border: 1px solid var(--nsup-border);
+  border-radius: var(--nsup-radius, 12px);
+  background: var(--nsup-bg);
+  color: var(--nsup-fg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+  text-align: left;
+}
+
+.nsup .nsup__panel[hidden] {
+  display: none;
+}
+
+.nsup .nsup__lead,
+.nsup-menu .nsup__lead {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--nsup-fg);
+}
+
+.nsup .nsup__opt,
+.nsup-menu .nsup__opt {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--nsup-fg);
+  text-decoration: none;
+  text-align: left;
+}
+
+.nsup .nsup__opt + .nsup__opt {
+  margin-top: 4px;
+}
+
+.nsup .nsup__opt:hover,
+.nsup-menu .nsup__opt:hover {
+  border-color: var(--nsup-border);
+  background: var(--nsup-hover);
+  color: var(--nsup-fg);
+  text-decoration: none;
+}
+
+.nsup .nsup__opt:focus-visible,
+.nsup-menu .nsup__opt:focus-visible {
+  outline: 2px solid var(--nsup-focus, var(--nsup-accent));
+  outline-offset: 1px;
+}
+
+.nsup .nsup__opt svg,
+.nsup-menu .nsup__opt svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.nsup .nsup__opt span,
+.nsup-menu .nsup__opt span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nsup .nsup__opt strong,
+.nsup-menu .nsup__opt strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nsup .nsup__opt small,
+.nsup-menu .nsup__opt small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--nsup-muted, var(--nsup-fg));
+}
+
+.nsup-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nsup-border);
+}
+
+.nsup-menu .nsup__opt {
+  justify-content: flex-start;
+  width: 100%;
+  border-color: var(--nsup-border);
+  background: var(--nsup-bg);
+}
+
+.nsup .nsup__sr,
+.nsup-menu .nsup__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1240px) {
+  .nsup .nsup__btn {
+    padding: 6px;
+    justify-content: center;
+  }
+
+  .nsup .nsup__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsup .nsup__btn {
+    transition: none;
+  }
+}
