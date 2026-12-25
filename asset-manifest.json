@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.bfa7c645.css",
+    "main.css": "/static/css/main.ed4bbf71.css",
     "main.js": "/static/js/main.abce23ac.js",
     "static/media/testimonials.webp": "/static/media/testimonials.f7f69bb6d959135ddfee.webp",
     "static/media/contact.webp": "/static/media/contact.5e679bc58e5a653a714e.webp",
@@ -54,7 +54,7 @@
     "static/media/slick.woff": "/static/media/slick.295183786cd8a1389865.woff"
   },
   "entrypoints": [
-    "static/css/main.bfa7c645.css",
+    "static/css/main.ed4bbf71.css",
     "static/js/main.abce23ac.js"
   ]
 }
