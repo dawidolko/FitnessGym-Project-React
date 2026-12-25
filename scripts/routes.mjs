@@ -14,7 +14,7 @@ export const site = {
   name: "FitnessGym",
   locale: "en_US",
   image: "/og-image.jpg",
-  imageAlt: "FitnessGym website home page",
+  imageAlt: "The home page of FitnessGym with the headline Keep pushing forward on a dark photograph",
   outDir: "build",
   rootId: "root",
 };
