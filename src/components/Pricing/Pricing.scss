@@ -24,6 +24,11 @@
 		background-color: #222222;
 		color: $white;
 		overflow: hidden;
+
+		@media (max-width: 390px) {
+			align-self: stretch;
+			width: auto;
+		}
 	}
 
 	&__best-offer {

@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- The price boxes fit a narrow phone, so the page no longer scrolls sideways.
+
 ## 2.0.2 (2026-12-25)
 
 The old look, tidied.
