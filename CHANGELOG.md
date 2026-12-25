@@ -4,6 +4,12 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+## 2.0.2 (2026-12-25)
+
+The old look, tidied.
+
+- The site is set in its own typefaces, the gaps between sections are smaller and unfinished texts are finished.
+
 ## 2.0.1 (2026-12-24)
 
 This release describes FitnessGym as it is published now.
