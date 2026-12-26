@@ -1,3 +1,5 @@
+/* Styles of the pricing section. */
+
 @import "../../global.scss";
 
 .pricing {
@@ -40,8 +42,7 @@
 		text-align: center;
 		padding: 0.4em;
 		font-size: 1.4rem;
-		transform: rotate(35deg); // Adjust the angle as needed
-		// transform-origin: bottom right; // Set the origin to the bottom right corner
+		transform: rotate(35deg);
 	}
 
 	&__box-title {

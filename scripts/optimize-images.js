@@ -1,3 +1,4 @@
+/* Writes a WebP version beside every JPG and PNG of src/assets. A file that already has one is skipped. */
 const sharp = require("sharp");
 const fs = require("fs");
 const path = require("path");
@@ -19,21 +20,20 @@ async function convertImagesToWebP() {
           file.replace(/\.(jpg|jpeg|png)$/i, ".webp"),
         );
 
-        // Skip if WebP version already exists
         if (fs.existsSync(outputPath)) {
           console.log(`⏭️  Skipping ${file} - WebP version already exists`);
           continue;
         }
 
         const stats = fs.statSync(inputPath);
-        const originalSize = stats.size / 1024; // KB
+        const originalSize = stats.size / 1024;
 
         await sharp(inputPath)
           .webp({ quality: 85, effort: 6 })
           .toFile(outputPath);
 
         const newStats = fs.statSync(outputPath);
-        const newSize = newStats.size / 1024; // KB
+        const newSize = newStats.size / 1024;
         const saved = (((originalSize - newSize) / originalSize) * 100).toFixed(
           2,
         );

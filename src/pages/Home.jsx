@@ -1,3 +1,5 @@
+/* The home page.
+   Skip-link target: the first real content after the hero banner. */
 import AnimatedPage from "../components/AnimatedPage/AnimatedPage";
 import MainBackground from "../components/MainBackground/MainBackground";
 import Fitness from "../components/Fitness/Fitness";
@@ -13,7 +15,6 @@ const Home = () => {
   return (
     <AnimatedPage>
       <MainBackground />
-      {/* Skip-link target: the first real content after the hero banner. */}
       <div id="main-start" tabIndex={-1}>
         <Fitness />
       </div>

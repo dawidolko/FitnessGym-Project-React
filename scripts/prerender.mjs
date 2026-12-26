@@ -8,6 +8,7 @@
 
   CHROME_PATH selects the browser. Without it the Chrome already installed on the
   machine or the CI runner is used, so no browser download is needed.
+  Scrolling once lets content that waits for the viewport render as well.
 */
 import fs from "node:fs";
 import http from "node:http";
@@ -106,7 +107,6 @@ async function capture(browser, origin, address) {
   await page.waitForFunction((id) => document.getElementById(id)?.querySelector("h1"), site.rootId, {
     timeout: 20000,
   });
-  /* Scrolling once lets content that waits for the viewport render as well. */
   await page.evaluate(async () => {
     const step = window.innerHeight;
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {

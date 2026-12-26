@@ -2,6 +2,7 @@
  * Navbar support entry and its dropdown panel on the dark FitnessGym bar,
  * plus the section at the end of the phone menu. Between 768 and 1100 px
  * the label hides and the heart stays, so the nav never wraps.
+ * @media (max-width: 767px): The phone menu grows with the support section instead of clipping it.
  */
 .navbar__support .nsup,
 .navbar__support .nsup-menu {
@@ -23,7 +24,6 @@
   width: min(320px, calc(100vw - 32px));
 }
 
-/* The phone menu grows with the support section instead of clipping it. */
 @media (max-width: 767px) {
   .navbar__links {
     height: auto;

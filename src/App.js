@@ -1,3 +1,11 @@
+/* Routes of the site between the navigation and the footer, with the title of each route and the skip link.
+   The skip link is the first focusable element on every route: it lets a keyboard user skip the navigation and land on the page
+   content. The href alone moves the caret but leaves the viewport where it was, because <main> starts
+   immediately under the fixed navbar — visually nothing happened. Setting focus and scrolling by hand makes
+   the jump obvious for sighted keyboard users as well as screen reader users.
+   target: Prefer the first section after the hero. <main> begins at the hero banner, so focusing it left the
+   viewport exactly where it started and the skip link looked broken. Falling back to <main> keeps the link
+   working on routes that have no hero. */
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
@@ -25,26 +33,11 @@ function App() {
 
   return (
     <ShopContext>
-      {/*
-        First focusable element on every route: lets a keyboard user skip the
-        navigation and land on the page content.
-
-        The href alone moves the caret but leaves the viewport where it was,
-        because <main> starts immediately under the fixed navbar — visually
-        nothing happened. Setting focus and scrolling by hand makes the jump
-        obvious for sighted keyboard users as well as screen reader users.
-      */}
       <a
         className="skip-link"
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
-          /*
-             Prefer the first section after the hero. <main> begins at the hero
-             banner, so focusing it left the viewport exactly where it started
-             and the skip link looked broken. Falling back to <main> keeps the
-             link working on routes that have no hero.
-          */
           const target =
             document.getElementById("main-start") ||
             document.getElementById("main-content");
