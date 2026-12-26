@@ -2,7 +2,9 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 2.0.3 (2026-12-26)
+
+Price boxes that fit a narrow phone, and new pictures for shared links.
 
 - The price boxes fit a narrow phone, so the page no longer scrolls sideways.
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
